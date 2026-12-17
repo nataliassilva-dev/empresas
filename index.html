@@ -1,0 +1,235 @@
+<!-- CARTOGRAFIA DAS EMPRESAS JUNIORES — bloco independente para inserir no site oficial -->
+<style>
+#cartografia-ejs, #cartografia-ejs * { box-sizing: border-box; }
+#cartografia-ejs {
+  --cej-azul:#003DA5; --cej-azul-esc:#002272; --cej-ciano:#00AEEF;
+  --cej-texto:#111827; --cej-suave:#5A6A8A; --cej-borda:#D0DAEF;
+  padding:72px 20px; background:#F2F5FB; color:var(--cej-texto);
+  font-family:'Atkinson Hyperlegible',Arial,sans-serif;
+}
+#cartografia-ejs .cej-inner { width:min(1180px,100%); margin:auto; }
+#cartografia-ejs .cej-kicker { display:inline-block; color:var(--cej-azul); font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px; }
+#cartografia-ejs .cej-title { color:var(--cej-azul-esc); font-family:Lexend,Arial,sans-serif; font-size:clamp(2rem,4vw,3rem); line-height:1.12; margin:0 0 14px; }
+#cartografia-ejs .cej-title span { color:var(--cej-ciano); }
+#cartografia-ejs .cej-intro { color:var(--cej-suave); max-width:680px; line-height:1.65; margin:0 0 30px; }
+#cartografia-ejs .cej-filters { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:26px 0 28px; }
+#cartografia-ejs .cej-search, #cartografia-ejs .cej-select {
+  min-height:44px; border:1px solid var(--cej-borda); border-radius:10px; padding:10px 14px;
+  background:#fff; color:var(--cej-texto); font:inherit; outline-offset:3px;
+}
+#cartografia-ejs .cej-search { flex:1 1 240px; }
+#cartografia-ejs .cej-select { flex:0 1 210px; }
+#cartografia-ejs .cej-filter-btn { border:1px solid var(--cej-borda); border-radius:999px; padding:10px 15px; background:#fff; color:var(--cej-azul-esc); font:600 .9rem inherit; cursor:pointer; }
+#cartografia-ejs .cej-filter-btn.is-active, #cartografia-ejs .cej-filter-btn:hover { background:var(--cej-azul); border-color:var(--cej-azul); color:#fff; }
+#cartografia-ejs .cej-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:22px; }
+#cartografia-ejs .cej-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; background:#fff; border:1px solid #e2e8f0; border-radius:17px; box-shadow:0 4px 20px #003da510; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+#cartografia-ejs .cej-card:hover { transform:translateY(-5px); box-shadow:0 14px 32px #003da51c; }
+#cartografia-ejs .cej-card-top { height:7px; }
+#cartografia-ejs .cej-card-cover { min-height:105px; display:grid; place-items:center; color:#fff; font-size:2.7rem; }
+#cartografia-ejs .cej-card-body { display:flex; flex:1; flex-direction:column; gap:9px; padding:20px 22px; }
+#cartografia-ejs .cej-area { font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+#cartografia-ejs .cej-name { margin:0; color:var(--cej-azul-esc); font:700 1.25rem Lexend,Arial,sans-serif; }
+#cartografia-ejs .cej-campus, #cartografia-ejs .cej-course { color:var(--cej-suave); font-size:.9rem; line-height:1.45; }
+#cartografia-ejs .cej-desc { color:#39465c; font-size:.93rem; line-height:1.55; margin:2px 0; }
+#cartografia-ejs .cej-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:7px; }
+#cartografia-ejs .cej-tag { padding:5px 9px; border-radius:6px; background:#eef3ff; color:var(--cej-azul-esc); font-size:.76rem; }
+#cartografia-ejs .cej-card-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-top:1px solid #edf0f5; color:var(--cej-azul); font-size:.88rem; font-weight:700; }
+#cartografia-ejs .cej-empty { padding:28px 18px; text-align:center; color:var(--cej-suave); background:#fff; border:1px dashed var(--cej-borda); border-radius:14px; }
+#cej-modal { display:none; position:fixed; z-index:99999; inset:0; align-items:center; justify-content:center; padding:18px; background:#07152dcc; }
+#cej-modal.is-open { display:flex; }
+#cej-modal .cej-dialog { position:relative; width:min(620px,100%); max-height:90vh; overflow:auto; border-radius:18px; background:#fff; box-shadow:0 20px 60px #0004; }
+#cej-modal .cej-modal-band { height:9px; }
+#cej-modal .cej-close { position:absolute; top:17px; right:17px; width:38px; height:38px; border:0; border-radius:50%; background:#eef3ff; color:var(--cej-azul-esc); font-size:1.2rem; cursor:pointer; }
+#cej-modal .cej-modal-content { padding:28px; }
+#cej-modal h3 { margin:0 45px 8px 0; color:var(--cej-azul-esc); font:700 1.6rem Lexend,Arial,sans-serif; }
+#cej-modal .cej-modal-meta { color:var(--cej-suave); line-height:1.6; margin:12px 0; }
+#cej-modal .cej-modal-heading { margin:20px 0 8px; color:var(--cej-azul-esc); font-weight:800; }
+#cej-modal .cej-modal-services { display:flex; flex-wrap:wrap; gap:7px; }
+#cej-modal .cej-modal-services span { padding:7px 10px; border-radius:7px; background:#eef3ff; color:var(--cej-azul-esc); font-size:.88rem; }
+#cej-modal .cej-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+#cej-modal .cej-links a { display:inline-block; padding:10px 14px; border-radius:9px; background:var(--cej-azul); color:#fff; text-decoration:none; font-weight:700; }
+@media(max-width:600px) { #cartografia-ejs { padding:48px 16px; } #cartografia-ejs .cej-filters { align-items:stretch; } #cartografia-ejs .cej-search, #cartografia-ejs .cej-select { flex:1 1 100%; width:100%; } #cartografia-ejs .cej-filter-btn { flex:1 1 auto; } #cej-modal .cej-modal-content { padding:22px; } }
+</style>
+
+<section id="cartografia-ejs" aria-labelledby="cej-titulo">
+  <div class="cej-inner">
+    <span class="cej-kicker">Cartografia</span>
+    <h2 class="cej-title" id="cej-titulo">Empresas Juniores<br><span>da UNEB</span></h2>
+    <p class="cej-intro">Conheça as 17 Empresas Juniores ativas no âmbito da UNEB. Selecione uma empresa para consultar as informações disponíveis.</p>
+
+    <div class="cej-filters" id="cej-filters">
+      <input class="cej-search" id="cej-search" type="search" placeholder="Buscar Empresa Júnior pelo nome..." aria-label="Buscar Empresa Júnior pelo nome">
+      <select class="cej-select" id="cej-area" aria-label="Filtrar por área">
+        <option value="todas">Todas as áreas</option>
+      </select>
+      <select class="cej-select" id="cej-campus" aria-label="Filtrar por campus">
+        <option value="todos">Todos os campi</option>
+      </select>
+    </div>
+
+    <div class="cej-grid" id="cej-grid"></div>
+    <p class="cej-empty" id="cej-empty" role="status" hidden>Nenhuma Empresa Júnior encontrada com os filtros selecionados.</p>
+  </div>
+</section>
+
+<div id="cej-modal" aria-hidden="true">
+  <div class="cej-dialog" role="dialog" aria-modal="true" aria-labelledby="cej-modal-title">
+    <div class="cej-modal-band" id="cej-modal-band"></div>
+    <button type="button" class="cej-close" id="cej-close" aria-label="Fechar janela">×</button>
+    <div class="cej-modal-content" id="cej-modal-content"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /*
+   * CADASTRO IMPORTADO DA PLANILHA "CONTATO EMPRESAS JUNIORES".
+   * A coluna "CONFIRMOU PARTICIPAÇÃO?" refere-se à participação em atividade/evento,
+   * não comprova, por si só, que a EJ esteja atualmente ativa.
+   *
+   * São exibidos os registros que NÃO estão marcados como "inativa" na planilha.
+   * Os registros "pendente" aparecem, mas isso não confirma atividade atual.
+   * Os registros identificados como DESATIVADA permanecem ocultos.
+   */
+  const EMPRESAS_JUNIORES = [
+    {id:1,status:"pendente",nome:"PlanejarJr",area:"administracao",areaNome:"Administração",campus:"Campus XVII – Bom Jesus da Lapa",curso:"Administração",contato:"(77) 99947-9403; Professora Michelle Morreira",representante:"Jonas (presidente), Michelle e Jonas",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#003DA5",icone:"📊"},
+    {id:2,status:"pendente",nome:"Calculus JR.",area:"engenharia",areaNome:"Engenharia",campus:"Campus I – Salvador",curso:"Engenharia de Produção Civil",contato:"(71) 98195-2824",representante:"Não informado",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#1565C0",icone:"🏗️"},
+    {id:3,status:"pendente",nome:"Realiza Júnior",area:"administracao",areaNome:"Administração",campus:"Campus XI – Serrinha",curso:"Administração",contato:"realizajr.uneb@gmail.com; +55 71 98876-8919",representante:"Nivia",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#00695C",icone:"📈"},
+    {id:4,status:"pendente",nome:"Consol – Consultoria e Soluções Organizacionais",area:"administracao",areaNome:"Administração",campus:"Campus XVI – Irecê e Guanambi",curso:"Administração",contato:"(71) 99642-5680; consolconsultoriaadm@gmail.com; Instagram: @consol.uneb",representante:"Herbert Durães, Gabriela Lorrande e Laís Atanazio",instagram:"https://www.instagram.com/consol.uneb/",descricao:"Consultoria e soluções organizacionais. Detalhes dos serviços podem ser complementados pela empresa.",servicos:[],cor:"#1E40AF",icone:"🤝"},
+    {id:5,status:"pendente",nome:"EJ 21 Consultoria",area:"administracao",areaNome:"Administração",campus:"Campus XXI – Ipiaú",curso:"Administração",contato:"+55 73 98168-7576; consultoriaej21@gmail.com; Instagram: @ej21consultoria",representante:"Clodoaldo de Assis e Sande Cezário",instagram:"https://www.instagram.com/ej21consultoria/",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#0F766E",icone:"💼"},
+    {id:6,status:"pendente",nome:"Nutrindo Jr",area:"saude",areaNome:"Saúde e Nutrição",campus:"Salvador",curso:"Nutrição",contato:"+55 71 99640-4039",representante:"Não informado",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#2E7D32",icone:"🥗"},
+    {id:7,status:"inativa",nome:"EJUCA",area:"administracao",areaNome:"Administração",campus:"Eunápolis",curso:"Administração",contato:"(73) 99981-7495; (73) 3281-6155; Colegiado de Administração: (71) 99628-8634",representante:"Profª Ana Taís",descricao:"Registro identificado como desativado na planilha de contatos.",servicos:[],cor:"#64748B",icone:"🏢"},
+    {id:8,status:"pendente",nome:"Ágora Matemática",area:"matematica",areaNome:"Matemática",campus:"Paulo Afonso",curso:"Matemática",contato:"+55 75 99124-0560",representante:"Eduarda",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#7C3AED",icone:"➗"},
+    {id:9,status:"pendente",nome:"XIX Contabilidade e Consultoria",area:"contabilidade",areaNome:"Contabilidade",campus:"Camaçari",curso:"Ciências Contábeis",contato:"7598853-5348 (Mauricio Macêdo); 71 9403-9950 (Tamires – Setor Fiscal)",representante:"Mauricio Macêdo",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#0D9488",icone:"🧾"},
+    {id:10,status:"pendente",nome:"Singulatha – Empresa Júnior",area:"biologia",areaNome:"Biologia",campus:"Caetité",curso:"Biologia",contato:"singulatha@gmail.com; WhatsApp: +55 77 9929-5272; Instagram: @empresajunior.singulatha",representante:"Gabriel e Raiely",instagram:"https://www.instagram.com/empresajunior.singulatha/",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#558B2F",icone:"🧬"},
+    {id:11,status:"pendente",nome:"ComuniQ Jr.",area:"comunicacao",areaNome:"Comunicação",campus:"Campus III – Juazeiro",curso:"Jornalismo em Multimeios",contato:"Lívia Barbosa Bernardo: liviabernardo1418@gamil.com; 74 9801-3121. Nara Gabriella Sales: naragabriellauneb@gmail.com; 74 8816-7505",representante:"Lívia e Nara",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#AD1457",icone:"🎨"},
+    {id:12,status:"pendente",nome:"AGROUNI",area:"agronomia",areaNome:"Agronomia",campus:"Campus XXII – Euclides da Cunha",curso:"Engenharia Agronômica",contato:"(75) 99880-9027; +55 75 9913-1491",representante:"João Vitor e Jefferson",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#2E7D32",icone:"🌱"},
+    {id:13,status:"pendente",nome:"OrganizeJr",area:"psicologia",areaNome:"Psicologia",campus:"Salvador",curso:"Psicologia",contato:"+55 71 9357-3142",representante:"Alice",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#6A1B9A",icone:"🧠"},
+    {id:14,status:"pendente",nome:"Sirius – Consultoria Jurídica Jr",area:"direito",areaNome:"Direito",campus:"Multicampi – Camaçari e Salvador",curso:"Direito",contato:"Ana Luisa Lisboa Salvador: (71) 9625-4373; Fernanda: (71) 99280-1257",representante:"Ana Luisa Lisboa Salvador e Fernanda",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#1D4ED8",icone:"⚖️"},
+    {id:15,status:"pendente",nome:"Tecno System Empresa Jr",area:"tecnologia",areaNome:"Tecnologia",campus:"Campus II – Alagoinhas",curso:"Sistemas de Informação",contato:"Instagram: @tecnosystemej",representante:"Luigi (presidente)",instagram:"https://www.instagram.com/tecnosystemej/",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#6A1B9A",icone:"💻"},
+    {id:16,status:"inativa",nome:"Máxima Jr.",area:"administracao",areaNome:"Inovação Empresarial",campus:"Campus I – Salvador",curso:"Inovação Empresarial",contato:"maximajruneb@gmail.com; (71) 99106-7066; (71) 98868-6609; Instagram: @maxima_uneb",representante:"Profª Almerinda – Coordenadora",instagram:"https://www.instagram.com/maxima_uneb/",descricao:"Registro identificado como desativado na planilha de contatos.",servicos:[],cor:"#64748B",icone:"🏢"},
+    {id:17,status:"inativa",nome:"Expertise Júnior",area:"direito",areaNome:"Direito",campus:"Campus III – Juazeiro",curso:"Direito",contato:"expertisejunior@gmail.com; Instagram: @expertisejunior",representante:"Não informado",instagram:"https://www.instagram.com/expertisejunior/",descricao:"Registro identificado como desativado na planilha de contatos.",servicos:[],cor:"#64748B",icone:"⚖️"},
+    {id:18,status:"pendente",nome:"Condicione JR",area:"biotecnologia",areaNome:"Biotecnologia",campus:"Campus III – Juazeiro",curso:"Engenharia de Bioprocessos e Biotecnologia",contato:"condicionejr2018@gmail.com; WhatsApp: 74 98835-6681; Instagram: @jr.condicione",representante:"Ellen Guerra e Camila Alves",instagram:"https://www.instagram.com/jr.condicione/",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#558B2F",icone:"🔬"},
+    {id:19,status:"pendente",nome:"Recôncavo Consultoria Jr.",area:"administracao",areaNome:"Administração",campus:"Campus V – Santo Antônio de Jesus",curso:"Administração",contato:"reconjr@uneb.br; (75) 98111-3321; Instagram: @recon.jr",representante:"Diogo (presidente)",instagram:"https://www.instagram.com/recon.jr/",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#1565C0",icone:"🤝"},
+    {id:20,status:"pendente",nome:"EJEA – Empresa Júnior de Engenharia Agronômica",area:"agronomia",areaNome:"Engenharia Agronômica",campus:"Campus IX – Barreiras",curso:"Engenharia Agronômica",contato:"ejeaempresajunior@gmail.com; WhatsApp: 77 98140-2393; Instagram: @ejea.uneb",representante:"Vinicius Aguiar",instagram:"https://www.instagram.com/ejea.uneb/",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#2E7D32",icone:"🌾"}
+  ];
+
+  const raiz = document.getElementById('cartografia-ejs');
+  if (!raiz) return;
+  const grid = raiz.querySelector('#cej-grid');
+  const busca = raiz.querySelector('#cej-search');
+  const areaSelect = raiz.querySelector('#cej-area');
+  const campusSelect = raiz.querySelector('#cej-campus');
+  const vazio = raiz.querySelector('#cej-empty');
+  const modal = document.getElementById('cej-modal');
+  const modalBand = document.getElementById('cej-modal-band');
+  const modalContent = document.getElementById('cej-modal-content');
+  const fechar = document.getElementById('cej-close');
+
+  let focoAnterior = null;
+  const empresasExibidas = EMPRESAS_JUNIORES.filter(ej => ej.status !== 'inativa');
+
+  [...new Map(empresasExibidas.map(ej => [ej.area, ej.areaNome])).entries()]
+    .sort((a,b) => a[1].localeCompare(b[1], 'pt-BR'))
+    .forEach(([valor,nome]) => adicionarOpcao(areaSelect, valor, nome));
+  [...new Set(empresasExibidas.map(ej => ej.campus).filter(Boolean))]
+    .sort((a,b) => a.localeCompare(b, 'pt-BR'))
+    .forEach(campus => adicionarOpcao(campusSelect, campus, campus));
+
+  function adicionarOpcao(select, value, label) {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = label;
+    select.appendChild(option);
+  }
+
+  function criarCard(ej) {
+    const card = document.createElement('article');
+    card.className = 'cej-card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Ver detalhes de ${ej.nome}`);
+    const tags = (ej.servicos || []).slice(0,3).map(s => `<span class="cej-tag">${escapar(s)}</span>`).join('');
+    card.innerHTML = `
+      <div class="cej-card-top" style="background:${corSegura(ej.cor)}"></div>
+      <div class="cej-card-cover" style="background:${corSegura(ej.cor)}">${escapar(ej.icone || '🏢')}</div>
+      <div class="cej-card-body">
+        <span class="cej-area" style="color:${corSegura(ej.cor)}">${escapar(ej.areaNome || '')}</span>
+        <h3 class="cej-name">${escapar(ej.nome)}</h3>
+        <div class="cej-campus">📍 ${escapar(ej.campus || '')}</div>
+        <div class="cej-course">🎓 ${escapar(ej.curso || '')}</div>
+        <p class="cej-desc">${escapar(ej.descricao || '')}</p>
+        <div class="cej-tags">${tags}</div>
+      </div>
+      <div class="cej-card-foot"><span>${escapar(ej.curso || 'Empresa Júnior')}</span><span>Ver detalhes →</span></div>`;
+    card.addEventListener('click', () => abrirModal(ej));
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); abrirModal(ej); }
+    });
+    return card;
+  }
+
+  function renderizar() {
+    const termo = busca.value.trim().toLocaleLowerCase('pt-BR');
+    const area = areaSelect.value;
+    const campus = campusSelect.value;
+    const encontrados = empresasExibidas.filter(ej =>
+      (area === 'todas' || ej.area === area) &&
+      (campus === 'todos' || ej.campus === campus) &&
+      `${ej.nome} ${ej.curso} ${ej.areaNome}`.toLocaleLowerCase('pt-BR').includes(termo)
+    );
+    grid.replaceChildren(...encontrados.map(criarCard));
+    vazio.hidden = encontrados.length > 0;
+  }
+
+  function abrirModal(ej) {
+    focoAnterior = document.activeElement;
+    modalBand.style.background = corSegura(ej.cor);
+    const links = [];
+    if (ej.instagram) links.push(`<a href="${urlSegura(ej.instagram)}" target="_blank" rel="noopener noreferrer">Instagram</a>`);
+    if (ej.site) links.push(`<a href="${urlSegura(ej.site)}" target="_blank" rel="noopener noreferrer">Site</a>`);
+    if (ej.email) links.push(`<a href="mailto:${encodeURIComponent(ej.email)}">Enviar e-mail</a>`);
+    modalContent.innerHTML = `
+      <h3 id="cej-modal-title">${escapar(ej.nome)}</h3>
+      <div class="cej-area" style="color:${corSegura(ej.cor)}">${escapar(ej.areaNome || '')}</div>
+      <p class="cej-modal-meta">📍 ${escapar(ej.campus || '')}<br>🎓 ${escapar(ej.curso || '')}</p>
+      <p>${escapar(ej.descricao || '')}</p>
+      <div class="cej-modal-heading">Contato</div>
+      <p class="cej-modal-meta">${escapar(ej.contato || 'Contato não informado.')}<br>Representante: ${escapar(ej.representante || 'Não informado.')}</p>
+      <div class="cej-modal-heading">Serviços oferecidos</div>
+      <div class="cej-modal-services">${(ej.servicos || []).map(s => `<span>${escapar(s)}</span>`).join('') || '<span>Informações não cadastradas.</span>'}</div>
+      <div class="cej-links">${links.join('')}</div>`;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    fechar.focus();
+  }
+
+  function fecharModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (focoAnterior && typeof focoAnterior.focus === 'function') focoAnterior.focus();
+  }
+
+  busca.addEventListener('input', renderizar);
+  areaSelect.addEventListener('change', renderizar);
+  campusSelect.addEventListener('change', renderizar);
+  fechar.addEventListener('click', fecharModal);
+  modal.addEventListener('click', event => { if (event.target === modal) fecharModal(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('is-open')) fecharModal(); });
+
+  function escapar(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  }
+  function corSegura(valor) {
+    return /^#[0-9a-f]{3,8}$/i.test(valor || '') ? valor : '#003DA5';
+  }
+  function urlSegura(valor) {
+    try { const u = new URL(valor, window.location.href); return ['http:', 'https:'].includes(u.protocol) ? escapar(u.href) : '#'; }
+    catch { return '#'; }
+  }
+
+  renderizar();
+})();
+</script>
