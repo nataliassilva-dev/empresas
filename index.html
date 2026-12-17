@@ -8,6 +8,20 @@
   font-family:'Atkinson Hyperlegible',Arial,sans-serif;
 }
 #cartografia-ejs .cej-inner { width:min(1180px,100%); margin:auto; }
+#cartografia-ejs .cej-home-wrap { display:flex; justify-content:flex-start; margin:0 0 28px; }
+#cartografia-ejs .cej-home-btn {
+  display:inline-flex; align-items:center; gap:9px; min-height:44px;
+  padding:11px 18px; border-radius:10px; background:var(--cej-azul);
+  color:#fff; text-decoration:none; font-weight:700; line-height:1.2;
+  box-shadow:0 4px 12px #003da522; transition:background .2s, transform .2s;
+}
+#cartografia-ejs .cej-home-btn:hover {
+  background:var(--cej-azul-esc); transform:translateY(-2px);
+}
+#cartografia-ejs .cej-home-btn:focus-visible {
+  outline:3px solid var(--cej-ciano); outline-offset:3px;
+}
+
 #cartografia-ejs .cej-kicker { display:inline-block; color:var(--cej-azul); font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px; }
 #cartografia-ejs .cej-title { color:var(--cej-azul-esc); font-family:Lexend,Arial,sans-serif; font-size:clamp(2rem,4vw,3rem); line-height:1.12; margin:0 0 14px; }
 #cartografia-ejs .cej-title span { color:var(--cej-ciano); }
@@ -53,6 +67,11 @@
 
 <section id="cartografia-ejs" aria-labelledby="cej-titulo">
   <div class="cej-inner">
+    <div class="cej-home-wrap">
+      <a class="cej-home-btn" href="https://empresasjuniores.uneb.br/" aria-label="Voltar para a página principal das Empresas Juniores da UNEB">
+        <span aria-hidden="true">←</span> Início
+      </a>
+    </div>
     <span class="cej-kicker">Cartografia</span>
     <h2 class="cej-title" id="cej-titulo">Empresas Juniores<br><span>da UNEB</span></h2>
     <p class="cej-intro">Conheça as 17 Empresas Juniores ativas no âmbito da UNEB. Selecione uma empresa para consultar as informações disponíveis.</p>
@@ -95,8 +114,8 @@
     {id:1,status:"pendente",nome:"PlanejarJr",area:"administracao",areaNome:"Administração",campus:"Campus XVII – Bom Jesus da Lapa",curso:"Administração",contato:"(77) 99947-9403; Professora Michelle Morreira",representante:"Jonas (presidente), Michelle e Jonas",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#003DA5",icone:"📊"},
     {id:2,status:"pendente",nome:"Calculus JR.",area:"engenharia",areaNome:"Engenharia",campus:"Campus I – Salvador",curso:"Engenharia de Produção Civil",contato:"(71) 98195-2824",representante:"Não informado",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#1565C0",icone:"🏗️"},
     {id:3,status:"pendente",nome:"Realiza Júnior",area:"administracao",areaNome:"Administração",campus:"Campus XI – Serrinha",curso:"Administração",contato:"realizajr.uneb@gmail.com; +55 71 98876-8919",representante:"Nivia",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#00695C",icone:"📈"},
-    {id:4,status:"pendente",nome:"Consol – Consultoria e Soluções Organizacionais",area:"administracao",areaNome:"Administração",campus:"Campus XVI – Irecê e Guanambi",curso:"Administração",contato:"(71) 99642-5680; consolconsultoriaadm@gmail.com; Instagram: @consol.uneb",representante:"Herbert Durães, Gabriela Lorrande e Laís Atanazio",instagram:"https://www.instagram.com/consol.uneb/",descricao:"Consultoria e soluções organizacionais.",servicos:[],cor:"#1E40AF",icone:"🤝"},
-    {id:5,status:"pendente",nome:"EJ XXI Consultoria",area:"administracao",areaNome:"Administração",campus:"Campus XXI – Ipiaú",curso:"Administração",contato:"+55 73 98168-7576; consultoriaej21@gmail.com; Instagram: @ej21consultoria",representante:"Clodoaldo de Assis e Sande Cezário",instagram:"https://www.instagram.com/ej21consultoria/",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#0F766E",icone:"💼"},
+    {id:4,status:"pendente",nome:"Consol – Consultoria e Soluções Organizacionais",area:"administracao",areaNome:"Administração",campus:"Campus XVI – Irecê e Guanambi",curso:"Administração",contato:"(71) 99642-5680; consolconsultoriaadm@gmail.com; Instagram: @consol.uneb",representante:"Herbert Durães, Gabriela Lorrande e Laís Atanazio",instagram:"https://www.instagram.com/consol.uneb/",descricao:"Consultoria e soluções organizacionais. Detalhes dos serviços podem ser complementados pela empresa.",servicos:[],cor:"#1E40AF",icone:"🤝"},
+    {id:5,status:"pendente",nome:"EJ 21 Consultoria",area:"administracao",areaNome:"Administração",campus:"Campus XXI – Ipiaú",curso:"Administração",contato:"+55 73 98168-7576; consultoriaej21@gmail.com; Instagram: @ej21consultoria",representante:"Clodoaldo de Assis e Sande Cezário",instagram:"https://www.instagram.com/ej21consultoria/",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#0F766E",icone:"💼"},
     {id:6,status:"pendente",nome:"Nutrindo Jr",area:"saude",areaNome:"Saúde e Nutrição",campus:"Salvador",curso:"Nutrição",contato:"+55 71 99640-4039",representante:"Não informado",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#2E7D32",icone:"🥗"},
     {id:7,status:"inativa",nome:"EJUCA",area:"administracao",areaNome:"Administração",campus:"Eunápolis",curso:"Administração",contato:"(73) 99981-7495; (73) 3281-6155; Colegiado de Administração: (71) 99628-8634",representante:"Profª Ana Taís",descricao:"Registro identificado como desativado na planilha de contatos.",servicos:[],cor:"#64748B",icone:"🏢"},
     {id:8,status:"pendente",nome:"Ágora Matemática",area:"matematica",areaNome:"Matemática",campus:"Paulo Afonso",curso:"Matemática",contato:"+55 75 99124-0560",representante:"Eduarda",descricao:"Informações institucionais e serviços ainda não cadastrados.",servicos:[],cor:"#7C3AED",icone:"➗"},
@@ -233,3 +252,4 @@
   renderizar();
 })();
 </script>
+
